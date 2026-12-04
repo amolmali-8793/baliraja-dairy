@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="mr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
+<title>बळीराजा डेअरी</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:18px/1.4 Arial,sans-serif;color:#111;background:#f4f7f6}
+header{background:#2f8f83;color:#fff;padding:10px 12px;font-size:20px;font-weight:bold;display:flex;justify-content:space-between;align-items:center}
+header span{font-size:14px;font-weight:normal}header button{font-size:14px;padding:6px 10px;border:0;border-radius:6px}
+nav{display:flex;position:sticky;top:0;background:#fff;border-bottom:2px solid #2f8f83;z-index:5}
+nav button{flex:1;padding:11px 1px;border:0;background:#fff;font-size:14px;font-weight:bold;color:#333}nav button.on{background:#2f8f83;color:#fff}
+section,#auth{display:none;padding:12px}section.on,#auth.on{display:block}
+label{display:block;font-weight:bold;margin:10px 0 3px}
+input,select,textarea{width:100%;padding:11px;font-size:19px;border:2px solid #888;border-radius:8px;background:#fff}textarea{height:110px}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+.b{width:100%;margin-top:12px;padding:14px;font-size:20px;font-weight:bold;background:#2f8f83;color:#fff;border:0;border-radius:8px}
+.s{padding:7px 10px;font-size:15px;border:1px solid #2f8f83;background:#fff;border-radius:6px}
+.an{padding:14px 4px;font-size:19px;font-weight:bold;border:3px solid #999;border-radius:10px;background:#fff}
+.an.u{background:#cfe3ff;border-color:#2a6fc0}.an.y{background:#ffe9a8;border-color:#c89400}
+.box{background:#fff;border:2px solid #2f8f83;border-radius:8px;padding:10px;margin:10px 0;font-size:20px;font-weight:bold;text-align:center}
+.w{color:#c00;font-size:15px}.sm{font-size:14px;color:#555}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:15px;margin-top:8px}td,th{border:1px solid #bbb;padding:5px;text-align:center}th{background:#e0efec}.x{text-decoration:line-through;color:#999}
+</style></head><body>
+<header><div>बळीराजा डेअरी</div><div><span id="who"></span> <button id="lo" style="display:none">बाहेर पडा</button></div></header>
+<div id="auth" class="on">
+<label>उपयोगकर्ता नाव (इंग्रजी)</label><input id="lu" autocapitalize="none"><label>पिन (6 अंक)</label><input id="lp" type="password" inputmode="numeric" maxlength="6">
+<button class="b" id="li">आत या</button><div class="w" id="lm"></div>
+<p class="sm"><a href="#" id="sk">पहिल्यांदा सुरू करत आहात? मालक खाते बनवा</a></p>
+<div id="sf" style="display:none"><label>तुमचे नाव (मराठी चालेल)</label><input id="sn"><label>उपयोगकर्ता नाव (इंग्रजी, उदा. amol)</label><input id="su" autocapitalize="none"><label>पिन (6 अंक)</label><input id="sp" type="password" inputmode="numeric" maxlength="6"><button class="b" id="sg">मालक खाते बनवा</button></div>
+</div>
+<div id="app" style="display:none"><nav id="nav"></nav>
+<section id="t0">
+<div class="row"><div><label>तारीख</label><input type="date" id="dt"></div><div><label>पाळी</label><select id="sh"><option>सकाळ</option><option>संध्याकाळ</option></select></div></div>
+<label>शेतकरी कोड</label><input id="cd" type="number" inputmode="numeric" style="font-size:26px"><div class="box" id="nm" style="font-size:18px">-</div>
+<div class="row"><button class="an" id="ab">म्हैस</button><button class="an" id="ac">गाय</button></div>
+<div class="row"><div><label>लिटर</label><input id="qt" type="number" step="0.01" inputmode="decimal"></div><div><label>FAT</label><input id="ft" type="number" step="0.1" inputmode="decimal"></div><div><label>SNF</label><input id="sn2" type="number" step="0.1" inputmode="decimal"></div></div>
+<div class="box" id="pv">-</div><div class="w" id="wn"></div>
+<button class="b" id="sv">जतन करा</button><h3 id="lh"></h3><div id="ls"></div></section>
+<section id="t1"><div class="row"><div><label>कोड</label><input id="fc" type="number"></div><div><label>दूध</label><select id="fm"><option value="">?</option><option value="C">गाय</option><option value="B">म्हैस</option><option value="CB">दोन्ही</option></select></div></div>
+<label>नाव</label><input id="fn"><button class="b" id="fa">शेतकरी जोडा</button>
+<label style="display:flex;gap:10px;align-items:center;margin-top:14px"><input type="checkbox" id="si" style="width:26px;height:26px;flex:none"> निष्क्रिय दाखवा</label><div id="fl"></div>
+<h3>यादी आयात</h3><p class="sm">प्रत्येक ओळ: कोड,नाव,स्थिती(सक्रिय/निष्क्रिय),दूध(C/B/CB)</p><input type="file" id="ff"><textarea id="fp"></textarea><button class="b" id="fi" style="background:#555">यादी जोडा</button></section>
+<section id="t2"><div id="rt"></div><button class="b" id="rs">दर पत्रक जतन करा</button><p class="sm">स्टेप: प्रत्येक ओळ "पासून,वाढ (प्रति 0.1)". शेवटची ओळ 0.00 = शेवट.</p></section>
+<section id="t3"><div class="row"><div><label>नाव</label><input id="un"></div><div><label>इंग्रजी नाव</label><input id="uu" autocapitalize="none"></div></div><div class="row"><div><label>पिन (6 अंक)</label><input id="up" inputmode="numeric" maxlength="6"></div><div><label>भूमिका</label><select id="ur"><option value="worker">कामगार</option><option value="sales">विक्री</option><option value="owner">मालक</option></select></div></div><button class="b" id="uk">खाते बनवा</button><div id="ul"></div></section>
+<section id="t4"><p class="sm">संकलन नोंदी आयात. स्तंभ: तारीख(DD/MM/YYYY), पाळी, कोड, प्राणी, लिटर, FAT, SNF</p><input type="file" id="ef"><textarea id="ep"></textarea><button class="b" id="ei" style="background:#555">नोंदी आयात करा</button></section>
+</div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,createUserWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,getDoc,setDoc,updateDoc,onSnapshot,query,where,serverTimestamp,writeBatch} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const cfg={apiKey:"AIzaSyBL_jerRDNKNWQEsS7CN8mh1Nq9RZyjp_s",authDomain:"baliraja-dairy-2022.firebaseapp.com",projectId:"baliraja-dairy-2022",storageBucket:"baliraja-dairy-2022.firebasestorage.app",messagingSenderId:"1052935335833",appId:"1:1052935335833:web:fdaceb2fe103e21ac32d08"};
+const app=initializeApp(cfg),auth=getAuth(app),db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});
+const $=i=>document.getElementById(i),em=u=>u.trim().toLowerCase()+'@baliraja-dairy.app';
+const DEF={cow:{base:20.8,fat:"2.0,0.50\n3.0,0.30\n5.0,0.25\n6.0,0.00",snf:"7.0,0.80\n8.0,0.30\n8.3,1.50\n8.4,0.30\n8.5,0.00\n9.0,0.00"},buf:{base:29.5,fat:"4.0,0.50\n5.5,0.30\n6.4,3.10\n6.5,0.54\n7.0,0.70\n10.0,0.00",snf:"7.0,1.00\n8.5,0.30\n9.0,0.10\n9.5,0.00\n10.0,0.00"}};
+let me=null,FM=[],RT=null,EN=[],US=[],unE=null,EF=null,AN='buf',busy=false,cur=0,A2=null;
+const NA={cow:'गाय',buf:'म्हैस'};
+const r2=x=>{const y=x*100;if(y%1===0.5&&Number.isInteger(x*8)){const f=Math.floor(y);return (f%2==0?f:f+1)/100}return Number(x.toFixed(2))};
+const P=t=>t.split('\n').map(l=>l.split(',').map(Number)).filter(a=>a.length==2&&!isNaN(a[0])&&!isNaN(a[1])).sort((a,b)=>a[0]-b[0]);
+const acc=(st,v)=>{const s0=st[0][0],e=st[st.length-1][0];v=Math.min(Math.max(v,s0),e);const n=Math.round((v-s0)*10);let sum=0;for(let i=0;i<n;i++){const x=Math.round(s0*10)+i;let p=0;for(const[f,q]of st)if(Math.round(f*10)<=x)p=q;sum+=p}return sum};
+const rate=(an,f,s)=>{const c=(RT||DEF)[an];return r2(c.base+acc(P(c.fat),f)+acc(P(c.snf),s))};
+const out=(an,f,s)=>{const c=(RT||DEF)[an],a=P(c.fat),b=P(c.snf);return f<a[0][0]||f>a[a.length-1][0]||s<b[0][0]||s>b[b.length-1][0]};
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fby=c=>FM.find(f=>String(f.code)==String(c).trim());
+const own=()=>me&&me.role=='owner';
+function show(a){$('auth').className=a?'on':'';$('app').style.display=a?'none':'block';$('lo').style.display=a?'none':'inline';$('who').textContent=a?'':me.name}
+onAuthStateChanged(auth,async u=>{if(busy)return;if(!u){me=null;show(1);return}
+try{const s=await getDoc(doc(db,'users',u.uid));if(!s.exists()||s.data().active===false){$('lm').textContent='या खात्याला परवानगी नाही';signOut(auth);return}me={uid:u.uid,...s.data()};start()}catch(e){$('lm').textContent='अडचण: '+(e.code||e.message);signOut(auth)}});
+$('li').onclick=()=>{$('lm').textContent='';signInWithEmailAndPassword(auth,em($('lu').value),$('lp').value).catch(()=>$('lm').textContent='नाव किंवा पिन चुकीचा')};
+$('lo').onclick=()=>signOut(auth);$('sk').onclick=e=>{e.preventDefault();$('sf').style.display='block'};
+$('sg').onclick=async()=>{const n=$('sn').value.trim(),u=$('su').value.trim().toLowerCase(),p=$('sp').value;if(!n||!/^[a-z0-9]{3,}$/.test(u)||!/^\d{6}$/.test(p))return alert('नाव, इंग्रजी नाव (3+ अक्षरे/अंक) आणि 6 अंकी पिन भरा');
+busy=true;try{const c=await createUserWithEmailAndPassword(auth,em(u),p),b=writeBatch(db);b.set(doc(db,'users',c.user.uid),{name:n,user:u,role:'owner',active:true});b.set(doc(db,'config','bootstrap'),{by:c.user.uid,at:serverTimestamp()});await b.commit();me={uid:c.user.uid,name:n,user:u,role:'owner',active:true};busy=false;start()}catch(e){busy=false;alert('अडचण: '+(e.code||e.message));signOut(auth)}};
+const tabs=[['संकलन',0],['शेतकरी',1],['दर',2],['वापरकर्ते',3],['आयात',4]];
+function start(){show(0);const T=own()?tabs:[tabs[0]];$('nav').innerHTML=T.map(t=>`<button onclick="tab(${t[1]})">${t[0]}</button>`).join('');$('dt').value=today();$('dt').disabled=!own();
+onSnapshot(collection(db,'farmers'),s=>{FM=s.docs.map(d=>({id:d.id,...d.data()}));draw()},e=>alert('शेतकरी वाचता आले नाहीत: '+e.code));
+onSnapshot(doc(db,'config','rates'),s=>{RT=s.exists()?s.data():null;RF=true;if(!RT&&own())setDoc(doc(db,'config','rates'),DEF);draw()});
+if(own())onSnapshot(collection(db,'users'),s=>{US=s.docs.map(d=>({id:d.id,...d.data()}));draw()});
+subE();tab(0)}
+function subE(){unE&&unE();unE=onSnapshot(query(collection(db,'entries'),where('date','==',$('dt').value)),s=>{EN=s.docs.map(d=>({id:d.id,...d.data()}));draw()},e=>alert('नोंदी वाचता आल्या नाहीत: '+e.code))}
+window.tab=i=>{cur=i;RF=true;for(let j=0;j<5;j++){$('t'+j).className=j==i?'on':'';const b=[...$('nav').children].find(x=>x.getAttribute('onclick')=='tab('+j+')');b&&(b.className=j==i?'on':'')}draw()};
+$('dt').onchange=()=>{subE();EF=null;draw()};$('sh').onchange=()=>{autoAn();draw()};
+function setAn(a){AN=a;$('ab').className='an'+(a=='buf'?' y':'');$('ac').className='an'+(a=='cow'?' u':'')}
+function nl(){if(EF)return;const f=fby($('cd').value);$('nm').textContent=f?(f.name+(f.ina?' (निष्क्रिय)':'')):($('cd').value?'कोड सापडला नाही':'-')}
+function autoAn(){nl();const f=fby($('cd').value);if(!f||EF)return;
+if(f.mt=='C')AN='cow';else if(f.mt=='B')AN='buf';else if(f.mt=='CB'){const L=EN.filter(e=>!e.cancel&&e.shift==$('sh').value&&String(e.code)==String(f.code));AN=L.length?(L[L.length-1].animal=='buf'?'cow':'buf'):'buf'}setAn(AN)}
+function pv(){const f=+$('ft').value,s=+$('sn2').value,q=+$('qt').value;if(!f||!s){$('pv').textContent='-';$('wn').textContent='';return}const r=rate(AN,f,s);$('pv').textContent='दर ₹'+r.toFixed(2)+' | रक्कम '+(q?'₹'+r2(r*q).toFixed(2):'-');$('wn').textContent=out(AN,f,s)?'FAT/SNF दर पत्रकाच्या श्रेणीबाहेर':''}
+$('ab').onclick=()=>{setAn('buf');pv()};$('ac').onclick=()=>{setAn('cow');pv()};
+['cd'].forEach(i=>$(i).oninput=()=>{autoAn();pv()});['qt','ft','sn2'].forEach(i=>$(i).oninput=pv);
+$('sv').onclick=async()=>{const f=fby($('cd').value),q=+$('qt').value,ft=r2(+$('ft').value),sn=r2(+$('sn2').value);if(!f)return alert('शेतकरी कोड तपासा');if(!q||!ft||!sn)return alert('लिटर, FAT, SNF भरा');
+if(f.ina&&!confirm('हा शेतकरी निष्क्रिय आहे. तरी जतन करायचे?'))return;const r=rate(AN,ft,sn),d={qty:q,fat:ft,snf:sn,animal:AN,rate:r,amount:r2(r*q)};
+try{if(EF){await updateDoc(doc(db,'entries',EF.id),{...d,edited:true,editedBy:me.name,prev:EF.qty+' L '+EF.fat+'/'+EF.snf});EF=null;$('sv').textContent='जतन करा'}
+else await setDoc(doc(collection(db,'entries')),{...d,date:$('dt').value,shift:$('sh').value,code:String(f.code),fname:f.name,by:me.uid,byName:me.name,at:serverTimestamp(),src:'हाताने'});
+['cd','qt','ft','sn2'].forEach(i=>$(i).value='');autoAn();pv()}catch(e){alert('जतन झाले नाही: '+(e.code||e.message))}};
+window.ed=id=>{const e=EN.find(x=>x.id==id);EF=e;$('cd').value=e.code;$('nm').textContent=e.fname;setAn(e.animal);$('qt').value=e.qty;$('ft').value=e.fat;$('sn2').value=e.snf;$('sv').textContent='बदल जतन करा';pv();scrollTo(0,0)};
+window.cx=async id=>{const r=prompt('रद्द करण्याचे कारण?');if(!r)return;try{await updateDoc(doc(db,'entries',id),{cancel:true,cancelReason:r,cancelBy:me.name})}catch(e){alert('रद्द झाले नाही: '+(e.code||e.message))}};
+function list(){const L=EN.filter(e=>e.shift==$('sh').value).sort((a,b)=>(a.at?.seconds||9e9)-(b.at?.seconds||9e9)),V=L.filter(e=>!e.cancel);
+$('lh').textContent=`${$('sh').value}: ${r2(V.reduce((a,e)=>a+e.qty,0))} L | ₹${r2(V.reduce((a,e)=>a+e.amount,0)).toFixed(2)} | ${V.length} नोंदी`;
+$('ls').innerHTML='<table>'+L.map(e=>{const ok=own()||(e.by==me.uid&&e.date==today());return `<tr class="${e.cancel?'x':''}"><td><b>${esc(e.code)}</b> ${esc(e.fname||'')}<br>${NA[e.animal]}${e.edited?' <span class="w">सुधारित</span>':''}${own()?'<br><span class="sm">'+esc(e.byName||'')+'</span>':''}</td><td>${e.qty} L<br>${e.fat}/${e.snf}</td><td>₹${e.amount.toFixed(2)}</td><td>${e.cancel?'रद्द':ok?`<button class="s" onclick="ed('${e.id}')">बदल</button> <button class="s" onclick="cx('${e.id}')">रद्द</button>`:''}</td></tr>`}).join('')+'</table>'}
+let EFM=null;
+function farmers(){const sin=$('si').checked,ac=FM.filter(f=>!f.ina).length,M={C:'गाय',B:'म्हैस',CB:'दोन्ही'};
+$('fl').innerHTML=`<p class="sm">सक्रिय ${ac} | निष्क्रिय ${FM.length-ac} | एकूण ${FM.length}</p><table>`+FM.filter(f=>sin||!f.ina).sort((a,b)=>a.code-b.code).map(f=>`<tr><td><b>${esc(f.code)}</b> ${esc(f.name)}<br><span class="sm">${M[f.mt]||''}</span></td><td><button class="s" style="${f.ina?'color:#c00':''}" onclick="tg('${f.id}')">${f.ina?'निष्क्रिय':'सक्रिय'}</button></td><td><button class="s" onclick="fe('${f.id}')">बदल</button></td></tr>`).join('')+'</table>'}
+$('si').onchange=farmers;
+window.tg=id=>{const f=FM.find(x=>x.id==id);updateDoc(doc(db,'farmers',id),{ina:f.ina?false:true})};
+window.fe=id=>{const f=FM.find(x=>x.id==id);EFM=id;$('fc').value=f.code;$('fc').disabled=true;$('fn').value=f.name;$('fm').value=f.mt||'';$('fa').textContent='बदल जतन करा';scrollTo(0,0)};
+$('fa').onclick=async()=>{const c=$('fc').value.trim(),n=$('fn').value.trim();if(!c||!n)return alert('कोड आणि नाव भरा');try{await setDoc(doc(db,'farmers',c),{code:c,name:n,mt:$('fm').value,ina:EFM?!!FM.find(x=>x.id==EFM).ina:false},{merge:true});EFM=null;$('fc').disabled=false;$('fa').textContent='शेतकरी जोडा';['fc','fn','fm'].forEach(i=>$(i).value='')}catch(e){alert('जतन झाले नाही: '+(e.code||e.message))}};
+const rd=(f,t)=>{if(!f)return;const r=new FileReader();r.onload=()=>t.value=String(r.result).replace(/^\ufeff/,'');r.readAsText(f)};
+$('ff').onchange=e=>rd(e.target.files[0],$('fp'));$('ef').onchange=e=>rd(e.target.files[0],$('ep'));
+$('fi').onclick=async()=>{const L=$('fp').value.split(/\r?\n/).map(x=>x.split(/[,\t;]/).map(y=>y.trim())).filter(p=>/^\d+$/.test(p[0]));if(!L.length)return alert('काही ओळी वाचता आल्या नाहीत');if(!confirm(L.length+' शेतकरी जोडायचे/अद्ययावत करायचे?'))return;
+try{for(let i=0;i<L.length;i+=400){const b=writeBatch(db);L.slice(i,i+400).forEach(p=>b.set(doc(db,'farmers',p[0]),{code:p[0],name:p[1],ina:/निष्क्रिय|in-?active/i.test(p[2]||''),mt:p[3]||''},{merge:true}));await b.commit()}alert('झाले')}catch(e){alert('अडचण: '+(e.code||e.message))}};
+function rates(){const R=RT||DEF;$('rt').innerHTML=['cow','buf'].map(k=>`<h3>${NA[k]}</h3><label>सुरवातीची रक्कम</label><input id="b_${k}" type="number" step="0.01" value="${R[k].base}"><label>फॅट स्टेप</label><textarea id="f_${k}">${R[k].fat}</textarea><label>SNF स्टेप</label><textarea id="n_${k}">${R[k].snf}</textarea>`).join('')}
+$('rs').onclick=async()=>{const o={};for(const k of['cow','buf'])o[k]={base:+$('b_'+k).value,fat:$('f_'+k).value.trim(),snf:$('n_'+k).value.trim()};try{await setDoc(doc(db,'config','rates'),o);alert('जतन झाले')}catch(e){alert('जतन झाले नाही: '+(e.code||e.message))}};
+$('uk').onclick=async()=>{const n=$('un').value.trim(),u=$('uu').value.trim().toLowerCase(),p=$('up').value;if(!n||!/^[a-z0-9]{3,}$/.test(u)||!/^\d{6}$/.test(p))return alert('नाव, इंग्रजी नाव (3+) आणि 6 अंकी पिन भरा');
+try{A2=A2||initializeApp(cfg,'sec');const au=getAuth(A2),c=await createUserWithEmailAndPassword(au,em(u),p);await setDoc(doc(db,'users',c.user.uid),{name:n,user:u,role:$('ur').value,active:true});await signOut(au);['un','uu','up'].forEach(i=>$(i).value='');alert('खाते तयार')}catch(e){alert('अडचण: '+(e.code||e.message))}};
+window.ua=id=>{const x=US.find(y=>y.id==id);updateDoc(doc(db,'users',id),{active:x.active===false})};
+function users(){const R={owner:'मालक',worker:'कामगार',sales:'विक्री'};$('ul').innerHTML='<table>'+US.map(u=>`<tr><td>${esc(u.name)}<br><span class="sm">${esc(u.user)} | ${R[u.role]||u.role}</span></td><td>${u.id==me.uid?'तुम्ही':`<button class="s" onclick="ua('${u.id}')">${u.active===false?'बंद':'चालू'}</button>`}</td></tr>`).join('')+'</table>'}
+$('ei').onclick=async()=>{const R=[],bad=[];$('ep').value.split(/\r?\n/).forEach((l,i)=>{const p=l.split(/[,\t;]/).map(x=>x.trim());let d=p[0];if(!d)return;if(/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(d)){const q=d.split('/');d=q[2]+'-'+q[1].padStart(2,'0')+'-'+q[0].padStart(2,'0')}
+if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return;const s=/संध्या|eve/i.test(p[1])?'संध्याकाळ':/सकाळ|morn/i.test(p[1])?'सकाळ':'',an=/म्हैस|buf/i.test(p[3])?'buf':/गाय|cow/i.test(p[3])?'cow':'',f=fby(p[2]),q=+p[4],ft=+p[5],sn=+p[6];
+if(!s||!an||!f||!q||!ft||!sn){bad.push(i+1);return}const r=rate(an,ft,sn);R.push({id:`imp_${d}_${s}_${f.code}_${an}`,date:d,shift:s,code:String(f.code),fname:f.name,animal:an,qty:q,fat:ft,snf:sn,rate:r,amount:r2(r*q)})});
+if(!R.length)return alert('नोंदी वाचता आल्या नाहीत (शेतकरी यादी आधी जोडा)');if(!confirm(R.length+' नोंदी, ₹'+r2(R.reduce((a,e)=>a+e.amount,0)).toFixed(2)+(bad.length?' | चुकीच्या ओळी: '+bad.join(','):'')+'. आयात करायच्या?'))return;
+try{for(let i=0;i<R.length;i+=400){const b=writeBatch(db);R.slice(i,i+400).forEach(e=>{const{id,...x}=e;b.set(doc(db,'entries',id),{...x,by:me.uid,byName:me.name,at:serverTimestamp(),src:'आयात'})});await b.commit()}alert('आयात झाले')}catch(e){alert('अडचण: '+(e.code||e.message))}};
+let RF=true;function draw(){if(!me)return;if(cur==0){nl();pv();list()}if(cur==1)farmers();if(cur==2&&RF){rates();RF=false}if(cur==3)users()}
+setAn('buf');
+</script></body></html>
